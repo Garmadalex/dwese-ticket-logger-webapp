@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Ticket Logger - Login')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container mt-5">
+    <h1 th:text="#{msg.login.title}"></h1>
+    <div th:if="${param.error}" class="alert alert-danger" th:text="#{msg.login.error}"></div>
+    <div th:if="${param.logout}" class="alert alert-success" th:text="#{msg.login.logout}"></div>
+    <form th:action="@{/login}" method="post" class="mt-3" style="max-width: 400px;">
+        <div class="mb-3">
+            <label for="username" class="form-label" th:text="#{msg.login.username}"></label>
+            <input type="text" id="username" name="username" class="form-control" required/>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label" th:text="#{msg.login.password}"></label>
+            <input type="password" id="password" name="password" class="form-control" required/>
+        </div>
+        <button type="submit" class="btn btn-primary" th:text="#{msg.login.submit}"></button>
+    </form>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
